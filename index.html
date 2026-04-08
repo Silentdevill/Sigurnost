@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dobrodošli na Wi-Fi - Sigurnost Doboj</title>
+<style>
+:root {
+  --color-bg: #f7f6f2;
+  --color-surface: #f9f8f5;
+  --color-text: #28251d;
+  --color-primary: #01696f;
+  --text-base: clamp(1rem, 2.5vw, 1.125rem);
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-lg: 0.75rem;
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+}
+[data-theme="dark"] {
+  --color-bg: #171614;
+  --color-surface: #1c1b19;
+  --color-text: #cdccca;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  text-align: center;
+}
+.card {
+  background: var(--color-surface);
+  padding: clamp(2rem, 8vw, 4rem);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  max-width: 28rem;
+  width: 100%;
+}
+h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); margin-bottom: var(--space-6); }
+p { margin-bottom: var(--space-8); opacity: 0.9; }
+.btn {
+  display: inline-block;
+  padding: clamp(0.75rem, 2vw, 1rem) clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--color-primary);
+  color: white;
+  text-decoration: none;
+  border-radius: var(--radius-lg);
+  font-weight: 500;
+  transition: all 0.2s;
+  margin: 0.5rem;
+}
+.btn:hover { background: #0c4e54; transform: translateY(-1px); }
+.review-link { background: #4285f4; }
+.review-link:hover { background: #3367d6; }
+@media (prefers-color-scheme: dark) { body { --color-bg: #171614; --color-surface: #1c1b19; --color-text: #cdccca; --color-primary: #4f98a3; } }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Dobrodošli!</h1>
+  <p>Hvala što posjećujete <strong>Dom za starija lica „Sigurnost“ Doboj</strong>.</p>
+  <p>Prije nego što se povežete na besplatan Wi-Fi, molimo vas ostavite recenziju na Google Maps - vaša mišljenja nam pomažu!</p>
+  <a href="https://maps.app.goo.gl/mnGmvPxsrrDWREpU8" target="_blank" rel="noopener noreferrer" class="btn review-link">Ostaviti recenziju</a>
+  <button onclick="acknowledgePortal()" class="btn">Nastaviti na Wi-Fi</button>
+  <p style="margin-top: 2rem; font-size: 0.875rem; opacity: 0.6;">Hvala na podršci!</p>
+</div>
+<script>
+function acknowledgePortal() {
+  fetch('/login', {
+    method: 'POST',
+    headers: {'Content-Type': 'text/plain'},
+    body: 'InstantOn.Acknowledge'
+  }).then(() => {
+    document.body.innerHTML = '<div style="text-align:center;padding:2rem"><h1>Povezivanje...</h1><p>Vi ste sada online! Hvala što ste nas posjetili.</p></div>';
+  }).catch(() => {
+    location.reload();
+  });
+}
+</script>
+</body>
+</html>
